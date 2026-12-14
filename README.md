@@ -1,4 +1,3 @@
-# in104_projet
 # Simulateur de guidage de fusée 2D (Projet IN104)
 
 Ce projet consiste à programmer le pilotage automatique d'une fusée en 2D chargée de traverser un champ d'astéroïdes (fixes et mobiles) jusqu'à une cible, sans collision. Il a été réalisé en binôme dans le cadre du cours d'informatique **IN104** à l'**ENSTA Paris**.
@@ -21,7 +20,7 @@ Le projet combine deux langages :
 
 ## Comment lancer le projet
 
-## 1. Installer les dépendances et compiler
+### 1. Installer les dépendances et compiler
 Ouvre un terminal à la racine du dossier et exécute :
 
 ```bash
