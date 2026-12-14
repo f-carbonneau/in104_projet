@@ -21,7 +21,7 @@ Le projet combine deux langages :
 
 ## Comment lancer le projet
 
-### 1. Installer les dépendances et compiler
+## 1. Installer les dépendances et compiler
 Ouvre un terminal à la racine du dossier et exécute :
 
 ```bash
