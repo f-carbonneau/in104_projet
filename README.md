@@ -27,3 +27,5 @@ Ouvre un terminal à la racine du dossier et exécute :
 ```bash
 pip install -r requirements.txt
 make src
+
+### Projet réalisé en binome par Titouan Bouvet-Boully et Félix Carbonneau
