@@ -1,34 +1,29 @@
 # in104_projet
-# Simulateur de trajectoire et guidage de fusée 2D (Projet IN104)
+# Simulateur de guidage de fusée 2D (Projet IN104)
 
-Algorithme de planification de trajectoire et de contrôle d'attitude pour le guidage autonome d'une fusée 2D dans un champ d'astéroïdes statiques et mobiles, réalisé en binôme à l'**ENSTA Paris**.
+Ce projet consiste à programmer le pilotage automatique d'une fusée en 2D chargée de traverser un champ d'astéroïdes (fixes et mobiles) jusqu'à une cible, sans collision. Il a été réalisé en binôme dans le cadre du cours d'informatique **IN104** à l'**ENSTA Paris**.
 
-## Architecture du projet
+## Ce que fait le programme
 
-* **`include/rocket_api.h`** : structures de données partagées entre le moteur C et le simulateur Python (`PlanningProblem`, `Trajectory`, `ControlInput`, `ControlOutput`).
-* **`src/trajectory_generator.c`** : génération de trajectoire sans collision (`generate_trajectory`) et construction du graphe d'exploration.
-* **`src/controller.c`** : loi de commande à 60 Hz (`controller_step`) pilotant la poussée principale et les propulseurs latéraux d'attitude.
-* **`sim/`** : simulateur physique et rendu temps réel en Python (`pygame`, `ctypes`) intégrant la dynamique translationnelle/rotationnelle et l'amortissement linéaire.
-* **`Makefile`** : compilation du code C en bibliothèque partagée (`src/librocket.so`).
+Le projet combine deux langages :
+* **En C** : le « cerveau » de la fusée, compilé sous forme de bibliothèque partagée (`librocket.so`).
+  * `src/trajectory_generator.c` : calcule un chemin de points de passage (*waypoints*) pour contourner les astéroïdes.
+  * `src/controller.c` : ajuste en temps réel (60 fois par seconde) la poussée du moteur principal et des propulseurs latéraux pour suivre ce chemin.
+* **En Python** : le simulateur physique et l'affichage graphique (`sim/`), réalisé avec la bibliothèque `pygame`.
 
-## Installation et lancement
+## Structure des fichiers
 
-### Prérequis
-* Compilateur C (`gcc` ou `cc`) et `make`
-* Python 3 avec `pygame`
+* `include/rocket_api.h` : définitions des structures de données échangées entre le C et le Python.
+* `src/` : code source en C (générateur de trajectoire et contrôleur).
+* `sim/` : moteur physique et interface visuelle de la simulation.
+* `Makefile` : automatise la compilation du code C.
+* `requirements.txt` : liste des bibliothèques Python nécessaires.
 
-### Compilation et exécution
+## Comment lancer le projet
+
+### 1. Installer les dépendances et compiler
+Ouvre un terminal à la racine du dossier et exécute :
+
 ```bash
-# 1. Créer un environnement virtuel et installer les dépendances
-python3 -m venv .venv
-source .venv/bin/activate
 pip install -r requirements.txt
-
-# 2. Compiler la bibliothèque C
 make src
-
-# 3. Visualiser la trajectoire planifiée (mode plan)
-python3 -m sim.run --map moving_gate --mode plan --show-safety --show-prediction
-
-# 4. Lancer la simulation complète de vol (mode flight)
-python3 -m sim.run --map patrol_crossing --mode flight --show-safety --show-prediction
